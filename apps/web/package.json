@@ -27,7 +27,7 @@
     "@omnory/transform": "workspace:*",
     "@omnory/ui": "workspace:*",
     "@omnory/workspace": "workspace:*",
-    "@simplewebauthn/browser": "^13.3.0",
+    "@simplewebauthn/browser": "^14.2.0",
     "@tesseract.js-data/eng": "^1.0.0",
     "@tesseract.js-data/por": "^1.0.0",
     "dompurify": "^3.2.0",

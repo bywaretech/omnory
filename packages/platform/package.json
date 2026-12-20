@@ -1,0 +1,16 @@
+{
+  "name": "@omnory/platform",
+  "version": "0.1.0",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.5.0",
+    "@omnory/storage": "workspace:*",
+    "@omnory/domain": "workspace:*"
+  }
+}

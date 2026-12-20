@@ -1,0 +1,11 @@
+global:
+  scrape_interval: 30s
+rule_files: ['alerts.yml']
+scrape_configs:
+  - job_name: omnory-api
+    scheme: https
+    metrics_path: /api/metrics
+    authorization:
+      credentials_file: /etc/prometheus/omnory-metrics-token
+    static_configs:
+      - targets: ['omnory.example.com']

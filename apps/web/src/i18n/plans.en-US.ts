@@ -1,0 +1,142 @@
+import type { plansPtBR } from './plans.pt-BR';
+
+export const plansEnUS: typeof plansPtBR = {
+  open: 'Plans and benefits',
+  title: 'Plans and benefits',
+  subtitle:
+    'Every feature works on your computer, with no account and no payment. Plans are only for the cloud: syncing devices and keeping an encrypted copy.',
+  welcomeTitle: 'Your account is ready! Here’s what the cloud offers',
+  welcomeSubtitle:
+    'Your free account already includes encrypted sync across a few devices. Your data stays on this device.',
+  yourPlan: 'Your plan',
+  recommended: 'Recommended',
+  included: 'Included',
+  notIncluded: 'Not included',
+  watch: 'Watch the {feature} demo',
+  cta: {
+    createAccount: 'Create free account',
+    upgrade: 'Get Pro',
+    manage: 'Manage subscription',
+    current: 'Current plan',
+    continueLocal: 'Continue without an account',
+  },
+  tiers: {
+    local: {
+      name: 'Local',
+      short: 'Local',
+      price: 'Free, no account',
+      desc: 'Every feature, 100% on your device with no sign-up.',
+    },
+    account: {
+      name: 'Free account',
+      short: 'Account',
+      price: 'Free',
+      desc: 'Everything in Local, plus encrypted sync and a cloud copy.',
+    },
+    pro: {
+      name: 'Pro',
+      short: 'Pro',
+      price: 'Subscription',
+      desc: 'More cloud storage, more devices and sharing.',
+    },
+  },
+  groups: {
+    everyday: 'Everyday use',
+    knowledge: 'Knowledge and search',
+    safety: 'History and safety',
+    tools: 'Tools',
+  },
+  rows: {
+    canvas: {
+      title: 'Infinite board, notes and files',
+      desc: 'Write, paste and drop anything. PDF, Word, Excel and ZIP readers.',
+    },
+    search: {
+      title: 'Search everything + local OCR',
+      desc: 'Find words in notes, PDFs and image text, offline.',
+    },
+    privacy: {
+      title: 'Password vault and encryption',
+      desc: 'Protect your data with a password. Security is never paid.',
+    },
+    export: {
+      title: 'Export your data',
+      desc: 'PDF, Markdown, PNG, SVG, JSON, CSV and ZIP. Your data is yours.',
+    },
+    workspaces: {
+      title: 'Workspaces',
+      desc: 'Keep work, study and personal life in separate vaults.',
+    },
+    history: { title: 'Version history', desc: 'Go back to any earlier version of a note.' },
+    templates: {
+      title: 'Ready-made templates',
+      desc: 'Ready-made OKRs, retrospective and journal.',
+    },
+    organizer: { title: 'Organizer layouts', desc: 'Save your own ways to organize the board.' },
+    semantic: {
+      title: 'Meaning-based search',
+      desc: 'Find “beach vacation” even when the note says “Ubatuba itinerary”. Runs 100% locally.',
+    },
+    exportPro: {
+      title: 'Export to Word (.docx)',
+      desc: 'Turn notes and boards into editable documents.',
+    },
+    miniapps: {
+      title: 'Mini-apps',
+      desc: 'Automations, Code Studio and live dashboards.',
+    },
+    sync: {
+      title: 'Encrypted sync (optional)',
+      desc: 'Use it on several devices. Only if you want.',
+    },
+    backup: { title: 'Cloud copy (optional)', desc: 'Keep an encrypted copy off your computer.' },
+  },
+  cloud: {
+    title: 'Cloud: completely optional',
+    subtitle:
+      'Your data lives on your computer. Turn on the cloud only to use other devices or keep an encrypted copy elsewhere.',
+    e2ee: 'End-to-end encrypted: not even we can read your data.',
+    storage: '{size} encrypted',
+    devices: { one: '{count} device', other: '{count} devices' },
+    people: { one: '{count} person', other: '{count} people' },
+    fileSize: 'Files up to {size}',
+    retention: 'Trash kept for {count} days',
+    free: 'Included in the free account',
+    unavailable: 'The cloud is not available in this installation.',
+    enable: 'Set up sync',
+  },
+  demo: {
+    title: 'See it in action',
+    pick: 'Pick a feature on the left to watch a quick demo.',
+    replay: 'Replay',
+    close: 'Close demo',
+    labels: {
+      query: 'beach vacation',
+      result: 'Ubatuba itinerary',
+      resultHint: 'similar: trip, seaside',
+      work: 'Work',
+      personal: 'Personal',
+      study: 'Study',
+      version: 'Yesterday’s version',
+      restore: 'Restore',
+      okr: 'OKRs',
+      retro: 'Retro',
+      journal: 'Journal',
+      notes: 'Notes',
+      images: 'Images',
+      files: 'Files',
+      saved: 'Layout saved',
+      exporting: 'Exporting…',
+      trigger: 'When a note has #client',
+      action: 'Move to “Clients”',
+      laptop: 'Laptop',
+      phone: 'Phone',
+      snapshot: 'Daily copy',
+      encrypted: 'Encrypted',
+      drop: 'Drop here',
+      found: 'Found in PDF',
+      locked: 'Vault locked',
+    },
+  },
+  checkoutError: 'Couldn’t open checkout right now. Please try again.',
+};

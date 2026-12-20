@@ -1,0 +1,11 @@
+packages:
+  - apps/*
+  - packages/*
+
+minimumReleaseAge: 4320
+strictPeerDependencies: false
+
+allowBuilds:
+  onnxruntime-node: false
+  protobufjs: false
+  tesseract.js: false

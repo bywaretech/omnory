@@ -1,0 +1,36 @@
+{
+  "name": "@omnory/api",
+  "version": "0.1.0",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "description": "Omnory API: accounts, plans and billing (control plane) plus the end-to-end encrypted sync relay (data plane).",
+  "files": [
+    "dist",
+    "migrations"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/main.js",
+    "dev": "node --watch --experimental-transform-types --disable-warning=ExperimentalWarning src/main.ts",
+    "migrate": "node dist/migrate-cli.js"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@simplewebauthn/server": "^13.3.3",
+    "iovalkey": "0.4.0",
+    "maxmind": "^5.1.0",
+    "nodemailer": "10.5.0",
+    "pg": "8.23.1",
+    "ws": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.23.1",
+    "@types/ws": "^8.18.2",
+    "typescript": "6.0.3"
+  }
+}

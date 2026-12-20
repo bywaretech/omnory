@@ -1,0 +1,329 @@
+.rt {
+  font-size: var(--fs-14);
+  line-height: 1.6;
+  color: var(--text);
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+  outline: none;
+}
+.rt > :first-child {
+  margin-top: 0;
+}
+.rt > :last-child {
+  margin-bottom: 0;
+}
+.rt p {
+  margin: 0 0 6px;
+}
+.rt h1,
+.rt h2,
+.rt h3 {
+  margin: 14px 0 6px;
+  font-weight: 650;
+  letter-spacing: -0.018em;
+  line-height: 1.25;
+}
+.rt h1 {
+  font-size: 22px;
+}
+.rt h2 {
+  font-size: 18px;
+}
+.rt h3 {
+  font-size: 15.5px;
+}
+.rt ul,
+.rt ol {
+  margin: 0 0 6px;
+  padding-left: 22px;
+}
+.rt li {
+  margin: 2px 0;
+}
+.rt li > p {
+  margin: 0;
+}
+.rt li::marker {
+  color: var(--text-3);
+}
+.rt ul[data-type='taskList'] {
+  list-style: none;
+  padding-left: 2px;
+}
+.rt li[data-type='taskItem'],
+.rt ul[data-type='taskList'] > li {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.rt li[data-type='taskItem'] > label,
+.rt ul[data-type='taskList'] > li > label {
+  flex: none;
+  margin-top: 3px;
+  display: inline-flex;
+  user-select: none;
+}
+.rt li[data-type='taskItem'] > div,
+.rt ul[data-type='taskList'] > li > div {
+  flex: 1;
+  min-width: 0;
+}
+.rt li[data-checked='true'] > div {
+  color: var(--text-3);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--text-3) 60%, transparent);
+}
+.rt input[type='checkbox'] {
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  border-radius: 4px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition:
+    background var(--t-hover) ease,
+    border-color var(--t-hover) ease;
+}
+.rt input[type='checkbox']:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.rt input[type='checkbox']:checked::after {
+  content: '';
+  width: 8px;
+  height: 4px;
+  border-left: 2px solid var(--accent-text);
+  border-bottom: 2px solid var(--accent-text);
+  transform: translateY(-1px) rotate(-45deg);
+}
+.rt blockquote {
+  margin: 8px 0;
+  padding: 2px 0 2px 12px;
+  border-left: 2px solid var(--border-strong);
+  color: var(--text-2);
+}
+.rt code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+}
+.rt pre,
+.rt .rt-code {
+  margin: 8px 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+}
+.rt pre code,
+.rt .rt-code code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 12.5px;
+}
+.rt a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.rt hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 12px 0;
+}
+.rt mark {
+  background: var(--mark);
+  color: var(--mark-text);
+}
+.rt-editor .ProseMirror {
+  outline: none;
+  min-height: 1.6em;
+}
+.rt-editor .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  display: block;
+  margin-bottom: -1lh;
+  color: var(--text-3);
+  pointer-events: none;
+}
+.rt-toolbar-sep {
+  width: 1px;
+  height: 18px;
+  margin: 0 3px;
+  background: var(--border);
+}
+
+.code-view {
+  display: flex;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+  font-variant-ligatures: contextual;
+}
+.code-view pre {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  tab-size: 2;
+}
+.code-view code {
+  font: inherit;
+}
+.code-gutter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  color: var(--text-3);
+  user-select: none;
+  min-width: 2ch;
+}
+.code-editor .cm-editor .cm-content {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.tok-keyword,
+.tok-operatorKeyword,
+.tok-controlKeyword,
+.tok-definitionKeyword,
+.tok-moduleKeyword {
+  color: var(--syn-keyword);
+}
+.tok-string,
+.tok-string2,
+.tok-special {
+  color: var(--syn-string);
+}
+.tok-number,
+.tok-bool,
+.tok-atom,
+.tok-null {
+  color: var(--syn-number);
+}
+.tok-comment,
+.tok-lineComment,
+.tok-blockComment,
+.tok-meta {
+  color: var(--text-3);
+  font-style: italic;
+}
+.tok-variableName.tok-definition,
+.tok-function,
+.tok-propertyName.tok-definition {
+  color: var(--syn-function);
+}
+.tok-typeName,
+.tok-className,
+.tok-namespace {
+  color: var(--syn-type);
+}
+.tok-propertyName,
+.tok-attributeName {
+  color: var(--syn-property);
+}
+.tok-tagName,
+.tok-heading {
+  color: var(--syn-tag);
+  font-weight: 600;
+}
+.tok-link,
+.tok-url {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.tok-invalid {
+  color: var(--danger);
+}
+.tok-punctuation,
+.tok-operator {
+  color: var(--text-2);
+}
+
+.rt .tableWrapper {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 8px 0;
+}
+.rt table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.rt th,
+.rt td {
+  border: 1px solid var(--border);
+  padding: 6px 8px;
+  min-width: 48px;
+  vertical-align: top;
+  position: relative;
+}
+.rt th {
+  background: var(--surface-2);
+  font-weight: 600;
+  text-align: left;
+}
+.rt td > :last-child,
+.rt th > :last-child {
+  margin-bottom: 0;
+}
+.rt .selectedCell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accent-soft);
+  pointer-events: none;
+}
+
+.collaboration-carets__caret,
+.cm-ySelectionCaret {
+  position: relative;
+}
+
+.collaboration-carets__caret {
+  border-left: 2px solid;
+  margin-left: -1px;
+  margin-right: -1px;
+  pointer-events: none;
+  word-break: normal;
+}
+
+.collaboration-carets__label {
+  position: absolute;
+  top: -1.5em;
+  left: -2px;
+  padding: 1px 6px;
+  border-radius: 6px 6px 6px 0;
+  color: #fff;
+  font-family: var(--font-ui, inherit);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.collaboration-carets__selection {
+  opacity: 0.9;
+}
+
+.cm-ySelectionInfo {
+  border-radius: 6px 6px 6px 0;
+  font-family: var(--font-ui, inherit) !important;
+  font-weight: 600;
+  opacity: 1 !important;
+}

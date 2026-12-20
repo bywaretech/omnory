@@ -1,0 +1,91 @@
+name: omnory
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: omnory
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: omnory
+    volumes: ['postgres:/var/lib/postgresql/data']
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U omnory']
+      interval: 5s
+      retries: 20
+
+  # Contadores de requisições e avisos ao vivo. Nada persistente: se cair, a API usa o Postgres.
+  valkey:
+    image: valkey/valkey:8.1-alpine
+    restart: unless-stopped
+    environment:
+      VALKEY_PASSWORD: ${VALKEY_PASSWORD:?set VALKEY_PASSWORD}
+    command:
+      - sh
+      - -c
+      - exec valkey-server --requirepass "$$VALKEY_PASSWORD" --save '' --appendonly no --maxmemory 256mb --maxmemory-policy noeviction
+    read_only: true
+    user: valkey
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    tmpfs: ['/data']
+    healthcheck:
+      test: ['CMD-SHELL', 'REDISCLI_AUTH="$$VALKEY_PASSWORD" valkey-cli ping | grep -q PONG']
+      interval: 5s
+      retries: 20
+
+  s3:
+    image: chrislusf/seaweedfs:4.55
+    restart: unless-stopped
+    profiles: ['bundled-s3']
+    command: server -dir=/data -s3 -s3.port=8333 -s3.config=/etc/omnory/s3.json -volume.max=0
+    volumes: ['s3:/data', './s3.json:/etc/omnory/s3.json:ro']
+
+  backup:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    entrypoint: ['/bin/sh', '/usr/local/bin/omnory-backup']
+    environment:
+      DATABASE_URL: postgres://omnory:${POSTGRES_PASSWORD}@postgres:5432/omnory
+      BACKUP_RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-14}
+    volumes: ['./backup.sh:/usr/local/bin/omnory-backup:ro', 'backups:/backups']
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  api:
+    build: { context: .., dockerfile: apps/api/Dockerfile }
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      OMNORY_DATABASE_URL: postgres://omnory:${POSTGRES_PASSWORD}@postgres:5432/omnory
+      OMNORY_PUBLIC_URL: https://${OMNORY_DOMAIN}
+      OMNORY_VALKEY_URL: redis://:${VALKEY_PASSWORD}@valkey:6379
+      OMNORY_TRUST_PROXY: '1'
+    depends_on:
+      postgres: { condition: service_healthy }
+    volumes: ['./geoip:/geoip:ro']
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/web.Dockerfile
+      args:
+        VITE_OMNORY_MODELS_URL: ${OMNORY_MODELS_URL:-}
+    restart: unless-stopped
+    environment:
+      OMNORY_DOMAIN: ${OMNORY_DOMAIN:?set OMNORY_DOMAIN}
+      OMNORY_MODELS_ORIGIN: ${OMNORY_MODELS_ORIGIN:-}
+      OMNORY_ACME_EMAIL: ${OMNORY_ACME_EMAIL:?set OMNORY_ACME_EMAIL}
+    ports: ['80:80', '443:443', '443:443/udp']
+    volumes: ['caddy-data:/data', 'caddy-config:/config']
+    depends_on: [api]
+
+volumes:
+  backups:
+  postgres:
+  s3:
+  caddy-data:
+  caddy-config:

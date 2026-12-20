@@ -1,0 +1,30 @@
+name: omnory-dev
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: omnory
+      POSTGRES_PASSWORD: omnory
+      POSTGRES_DB: omnory
+    ports: ['127.0.0.1:55432:5432']
+    volumes: ['pg-data:/var/lib/postgresql/data']
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U omnory']
+      interval: 2s
+      retries: 30
+  valkey:
+    image: valkey/valkey:8.1-alpine
+    command: valkey-server --save '' --appendonly no
+    ports: ['127.0.0.1:56379:6379']
+    healthcheck:
+      test: ['CMD', 'valkey-cli', 'ping']
+      interval: 2s
+      retries: 30
+  s3:
+    image: chrislusf/seaweedfs:4.55
+    command: server -dir=/data -s3 -s3.port=8333 -s3.config=/etc/omnory/s3.json -volume.max=64 -master.volumeSizeLimitMB=64
+    ports: ['127.0.0.1:58333:8333']
+    volumes: ['s3-data:/data', './s3-dev.json:/etc/omnory/s3.json:ro']
+volumes:
+  pg-data:
+  s3-data:

@@ -1,0 +1,13 @@
+**/node_modules
+**/dist
+target
+.git
+test-results
+playwright-report
+coverage
+apps/web/public/ocr
+apps/web/public/semantic
+apps/desktop
+*.log
+.env
+.env.*

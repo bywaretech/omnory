@@ -1,0 +1,9 @@
+pnpm-lock.yaml
+dist
+target
+coverage
+
+.impeccable/hook.cache.json
+branding/icons/**/*.json
+dist-ssr
+**/.impeccable/hook.cache.json

@@ -1,0 +1,18 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Main window: scoped storage, exports, URLs, capture shortcut and opt-in vault keys in the OS keychain. No arbitrary filesystem or SQL access.",
+  "windows": ["main"],
+  "permissions": [
+    "allow-save-file",
+    "allow-open-external",
+    "allow-set-capture-shortcut",
+    "allow-notify",
+    "allow-set-ui-locale",
+    "allow-storage-read",
+    "allow-storage-commit",
+    "allow-vault-key-store",
+    "allow-vault-key-load",
+    "allow-vault-key-forget"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "identities": [
+    {
+      "name": "omnory",
+      "credentials": [{ "accessKey": "omnory", "secretKey": "omnory-dev-secret" }],
+      "actions": ["Admin", "Read", "Write", "List", "Tagging"]
+    }
+  ]
+}

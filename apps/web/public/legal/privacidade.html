@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>Política de Privacidade e LGPD · Omnory</title>
+    <link rel="stylesheet" href="legal.css" />
+    <link rel="icon" href="../favicon.ico" sizes="32x32" />
+  </head>
+  <body>
+    <header class="legal-header">
+      <div class="legal-header-inner">
+        <span class="legal-brand"
+          ><img src="../logo.png" width="22" height="22" alt="" />Omnory · Legal</span
+        >
+        <nav class="legal-nav" aria-label="Documentos legais">
+          <a href="privacidade.html" aria-current="page">Privacidade (LGPD)</a>
+          <a href="termos.html">Termos de Uso</a>
+          <span class="legal-lang" aria-label="Idioma">
+            <a href="privacidade.html" aria-current="page">PT-BR</a>
+            <a href="privacy.html" lang="en-US">EN-US</a>
+          </span>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <h1>Política de Privacidade</h1>
+      <p class="meta">
+        Versão 1.0 · Última atualização: 29/11/2026 · Em conformidade com a LGPD (Lei nº
+        13.709/2018)
+      </p>
+
+      <div class="draft">
+        <strong>Controlador:</strong> Byware Soluções em Tecnologia LTDA, CNPJ 60.305.933/0001-19,
+        Avenida Paulista, 777, 15º andar, conj. 15, sala 1653, Bela Vista, São Paulo/SP, CEP
+        01311-914. Contato e solicitações de titulares:
+        <!--email_off--><a href="mailto:privacy@byware.com.br">privacy@byware.com.br</a
+        ><!--/email_off-->
+        · (11) 96307-8289. A lista nominal de suboperadores (e-mail transacional, nuvem e
+        pagamentos) é fornecida mediante solicitação.
+      </div>
+
+      <section aria-label="Resumo em linguagem simples">
+        <div class="summary-grid">
+          <div class="summary-card">
+            <strong>100% Local por padrão</strong>
+            <p>
+              Você usa o Omnory sem conta e sem internet. Notas, imagens, PDFs, Word (.docx),
+              desenhos e miniapps ficam salvos diretamente no seu dispositivo.
+            </p>
+          </div>
+          <div class="summary-card">
+            <strong>Criptografia no dispositivo (E2EE)</strong>
+            <p>
+              Quando você ativa a nuvem opcional, seu conteúdo é cifrado antes de sair do aparelho.
+              O servidor não tem a chave e não consegue ler o que você guarda.
+            </p>
+          </div>
+          <div class="summary-card">
+            <strong>Zero rastreamento ou anúncios</strong>
+            <p>
+              Não usamos cookies de marketing, analytics de terceiros, pixels nem telemetria. OCR,
+              leitura de documentos e busca semântica rodam localmente.
+            </p>
+          </div>
+          <div class="summary-card">
+            <strong>Controle e saída livre</strong>
+            <p>
+              Você pode exportar tudo em formatos abertos (JSON, Markdown, PDF, DOCX, CSV, ZIP) ou
+              excluir sua conta e dados a qualquer momento.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <nav class="toc" aria-label="Índice">
+        <p class="toc-title">Neste documento</p>
+        <ol>
+          <li><a href="#escopo">Escopo e arquitetura local-first</a></li>
+          <li><a href="#controlador">Controlador e Encarregado (DPO)</a></li>
+          <li><a href="#dados">Dados tratados e bases legais (LGPD)</a></li>
+          <li><a href="#local">Processamento local no dispositivo</a></li>
+          <li><a href="#cookies">Cookies, armazenamento local e YouTube</a></li>
+          <li><a href="#compartilhamento">Operadores e transferência internacional</a></li>
+          <li><a href="#retencao">Retenção, descarte e exclusão</a></li>
+          <li><a href="#direitos">Direitos do titular (Art. 18 da LGPD)</a></li>
+          <li><a href="#seguranca">Segurança e incidentes (Arts. 46 e 48)</a></li>
+          <li><a href="#menores">Crianças e adolescentes (Art. 14)</a></li>
+          <li><a href="#alteracoes">Alterações desta Política</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="escopo">1. Escopo e arquitetura local-first</h2>
+      <p>
+        Esta Política de Privacidade explica como o <strong>Omnory</strong> (versões Web e Desktop)
+        trata dados pessoais em conformidade com a
+        <strong>Lei Geral de Proteção de Dados Pessoais (LGPD — Lei nº 13.709/2018)</strong> e o
+        Marco Civil da Internet (Lei nº 12.965/2014).
+      </p>
+      <p>
+        O Omnory foi projetado desde a concepção sob o princípio de
+        <em>Privacy by Design</em> (LGPD art. 46, §2º):
+      </p>
+      <ul>
+        <li>
+          <strong>Modo local (sem conta):</strong> nenhuma informação pessoal ou conteúdo do seu
+          espaço é enviado aos nossos servidores. Todo o armazenamento ocorre localmente no seu
+          navegador (<code>IndexedDB</code>) ou banco local do aplicativo desktop
+          (<code>SQLite</code>).
+        </li>
+        <li>
+          <strong>Modo com conta e sincronização opcional:</strong> caso você opte por criar uma
+          conta para sincronizar espaços entre dispositivos ou assinar um plano pago, os seus
+          blocos, anexos e metadados internos são cifrados no seu dispositivo antes do envio. Para
+          os dados cadastrais, de segurança e de cobrança, o Omnory atua como
+          <strong>Controlador</strong>. Quanto ao conteúdo cifrado sincronizado, você mantém o
+          controle exclusivo das chaves de decifragem.
+        </li>
+      </ul>
+
+      <h2 id="controlador">2. Controlador, Encarregado (DPO) e canal de atendimento</h2>
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            <tr>
+              <th>Controlador</th>
+              <td>Byware Soluções em Tecnologia LTDA (Byware) · CNPJ: 60.305.933/0001-19</td>
+            </tr>
+            <tr>
+              <th>Endereço</th>
+              <td>
+                Avenida Paulista, 777, 15º andar, conj. 15, sala 1653, Bela Vista, São Paulo/SP, CEP
+                01311-914
+              </td>
+            </tr>
+            <tr>
+              <th>Encarregado de Dados (DPO — Art. 41)</th>
+              <td>
+                Canal do Encarregado:
+                <!--email_off--><a href="mailto:privacy@byware.com.br">privacy@byware.com.br</a
+                ><!--/email_off-->
+              </td>
+            </tr>
+            <tr>
+              <th>Canal exclusivo de privacidade</th>
+              <td>
+                <!--email_off--><a href="mailto:privacy@byware.com.br">privacy@byware.com.br</a
+                ><!--/email_off-->
+                · (11) 96307-8289 (resposta em até 15 dias, conforme art. 19 da LGPD)
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="dados">3. Dados pessoais tratados, finalidades e bases legais (LGPD art. 7º)</h2>
+      <p>
+        Coletamos apenas o mínimo estritamente necessário (princípio da necessidade, art. 6º, III).
+        A tabela abaixo detalha cada categoria de dado, quando ocorre o tratamento e o fundamento
+        legal aplicável:
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Categoria de dado</th>
+              <th>Quando é tratado</th>
+              <th>Finalidade</th>
+              <th>Base legal (LGPD)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <strong>Conteúdo dos seus espaços</strong> (notas, listas, código, tabelas,
+                desenhos, imagens, PDFs, arquivos Word e miniapps)
+              </td>
+              <td>
+                Sempre no seu dispositivo; nos servidores apenas em formato cifrado opaco, se você
+                ativar a sincronização
+              </td>
+              <td>
+                Armazenamento e sincronização entre seus dispositivos pareados; o servidor não
+                consegue ler nem indexar o conteúdo
+              </td>
+              <td>Execução de contrato (art. 7º, V)</td>
+            </tr>
+            <tr>
+              <td><strong>Endereço de e-mail</strong></td>
+              <td>Ao criar conta ou fazer login</td>
+              <td>
+                Autenticação por código temporário (OTP), envio de avisos essenciais de segurança e
+                recibos de assinatura
+              </td>
+              <td>Execução de contrato (art. 7º, V)</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Sessões, dispositivos e MFA</strong> (rótulo do aparelho, datas de acesso,
+                segredo TOTP cifrado e hashes de códigos de recuperação)
+              </td>
+              <td>Com conta ativa</td>
+              <td>
+                Gestão de sessões ativas, revogação remota de dispositivos e proteção contra acesso
+                não autorizado
+              </td>
+              <td>
+                Legítimo interesse e segurança (art. 7º, IX) / Execução de contrato (art. 7º, V)
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Metadados de sincronização</strong> (identificadores opacos de cofre,
+                quantidade e tamanho de envelopes cifrados, horários de envio e uso de cota)
+              </td>
+              <td>Com sincronização ativa</td>
+              <td>
+                Entregar atualizações incrementais entre dispositivos, aplicar limites de espaço do
+                plano e evitar corrupção
+              </td>
+              <td>Execução de contrato (art. 7º, V)</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Dados de plano e faturamento</strong> (plano contratado, status da
+                assinatura e identificadores do provedor de pagamento)
+              </td>
+              <td>Ao contratar ou gerenciar plano pago</td>
+              <td>Processamento de pagamentos, emissão fiscal e gestão de assinaturas</td>
+              <td>
+                Execução de contrato (art. 7º, V) e cumprimento de obrigação legal/fiscal (art. 7º,
+                II)
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Endereço IP</strong></td>
+              <td>Durante requisições à API (somente com conta/sync)</td>
+              <td>
+                Prevenção contra abuso, força bruta e ataques automatizados. Não gravamos IPs em
+                texto claro em logs permanentes; contadores de limite armazenam apenas um hash
+                temporário por até 24 horas
+              </td>
+              <td>Legítimo interesse na segurança dos sistemas (art. 7º, IX)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <strong>Não vendemos dados pessoais</strong>, não compartilhamos dados com corretores de
+        dados, não exibimos publicidade segmentada e não utilizamos seu conteúdo para treinar
+        modelos de inteligência artificial.
+      </p>
+
+      <p>
+        Nome e foto de perfil opcional são armazenados com a conta para identificar você na
+        interface. É possível editar o perfil ou remover a foto nas Configurações. As listas de
+        países permitidos são armazenadas para aplicar suas regras de acesso. Esses campos da conta
+        não são cifrados de ponta a ponta; entram na exportação da conta e são excluídos junto com
+        ela. A consulta do país do IP ocorre localmente no servidor, sem enviar seu IP a um serviço
+        de geolocalização.
+      </p>
+
+      <p>
+        Ao compartilhar um workspace, o servidor armazena o e-mail destinatário (em convites
+        diretos), a permissão, a validade e as contas que aceitaram. O dono pode consultar nomes e
+        e-mails dos colaboradores e revogar o acesso ao servidor. A senha e a chave do workspace não
+        são enviadas ao servidor em texto aberto. Cópias baixadas pelo destinatário não podem ser
+        apagadas remotamente. Esses registros de compartilhamento são removidos quando o workspace
+        ou a conta do dono é excluído.
+      </p>
+
+      <h2 id="local">4. Processamento local no dispositivo</h2>
+      <p>
+        Diversos recursos avançados do Omnory executam exclusivamente no hardware do seu próprio
+        dispositivo, sem envio de texto, imagem ou documento para servidores externos:
+      </p>
+      <ul>
+        <li>
+          <strong>OCR local:</strong> reconhecimento óptico de texto em imagens, recortes de região
+          e PDFs digitalizados (via Tesseract em WebAssembly embutido).
+        </li>
+        <li>
+          <strong>Leitura de documentos:</strong> renderização e busca em arquivos PDF e Word
+          (<code>.docx</code>) ocorrem localmente.
+        </li>
+        <li>
+          <strong>Busca textual e busca semântica local:</strong> a indexação tradicional e o modelo
+          opcional de busca semântica (baixado da própria origem do app quando ativado) executam
+          localmente; vetores permanecem apenas na memória da sessão.
+        </li>
+        <li>
+          <strong>Miniapps, editor de imagens, editor de desenho e organizador:</strong> cálculos,
+          anotações, conversões de formato de imagem (PNG/JPEG/WebP), planilhas e organização do
+          quadro acontecem 100% no dispositivo.
+        </li>
+      </ul>
+
+      <h2 id="cookies">5. Cookies, armazenamento local e conteúdo externo (YouTube)</h2>
+      <h3>5.1. Cookies e armazenamento no dispositivo</h3>
+      <p>
+        O Omnory <strong>não utiliza cookies de rastreamento, marketing ou analytics</strong>. Para
+        funcionar offline e preservar suas preferências (como idioma, tema, grade do canvas e
+        layouts salvos do organizador), utilizamos armazenamento local do navegador (<code
+          >IndexedDB</code
+        >
+        e <code>localStorage</code>) e, quando autenticado, credenciais de sessão estritamente
+        necessárias à segurança da conta.
+      </p>
+
+      <h3>5.2. Reprodução opcional de vídeos do YouTube e links externos</h3>
+      <p>
+        Apenas salvar uma URL do YouTube em um card ou nota, ou manter o modo
+        <em>“Mostrar só o link”</em>, <strong>não realiza nenhuma conexão externa</strong>. Somente
+        quando você clica explicitamente em <strong>“Reproduzir aqui”</strong>, seu navegador
+        carrega o player incorporado oficial em <code>https://www.youtube-nocookie.com</code>. A
+        partir desse clique, sua conexão passa a interagir diretamente com os servidores do
+        Google/YouTube, sujeita à Política de Privacidade e aos Termos do Google (inclusive eventual
+        exibição de anúncios ou uso de identificadores pelo player). Você pode fechar o player ou
+        alternar para “Mostrar só o link” a qualquer momento.
+      </p>
+      <p>
+        Ao clicar em “Abrir link” para visitar sites de terceiros, você sai do ambiente do Omnory e
+        fica sujeito às políticas de privacidade dos respectivos destinos.
+      </p>
+
+      <h2 id="compartilhamento">
+        6. Compartilhamento com operadores e transferência internacional
+      </h2>
+      <p>
+        No modo local, não há compartilhamento com terceiros. Caso utilize conta, sincronização ou
+        assinatura paga, podemos envolver apenas suboperadores estritamente necessários à operação
+        técnica, vinculados por obrigações contratuais de sigilo e segurança:
+      </p>
+      <ul>
+        <li>
+          <strong>Pagamentos:</strong> Stripe, Inc. (ou sua subsidiária local), responsável pelo
+          checkout seguro e faturamento recorrente. O Omnory nunca visualiza nem armazena número
+          completo de cartão de crédito ou código CVV.
+        </li>
+        <li>
+          <strong>E-mail transacional:</strong> provedor de envio de e-mails contratado, utilizado
+          exclusivamente para entregar códigos temporários de login e notificações essenciais de
+          conta.
+        </li>
+        <li>
+          <strong>Hospedagem e armazenamento de objetos:</strong> provedor de infraestrutura em
+          nuvem contratado, que armazena apenas os envelopes cifrados opacos e metadados mínimos
+          descritos na Seção 3.
+        </li>
+        <li>
+          <strong>Obrigações legais:</strong> poderemos divulgar dados estritamente cadastrais ou
+          fiscais mediante ordem judicial válida ou obrigação legal expressa. Mesmo nessa hipótese,
+          não possuímos as chaves criptográficas para decifrar o conteúdo dos seus espaços.
+        </li>
+      </ul>
+      <p>
+        Quando algum suboperador estiver sediado fora do Brasil, a transferência internacional de
+        dados observará o <strong>art. 33 da LGPD</strong> e a Resolução CD/ANPD nº 19/2024, com
+        adoção de cláusulas-padrão contratuais ou mecanismos equivalentes de proteção adequada.
+      </p>
+
+      <h2 id="retencao">7. Prazos de retenção, descarte e exclusão</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dado</th>
+              <th>Prazo de retenção</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Conteúdo local no dispositivo</td>
+              <td>
+                Enquanto permanecer no seu aparelho ou até você apagá-lo / limpar dados locais
+              </td>
+            </tr>
+            <tr>
+              <td>Envelopes cifrados de sincronização</td>
+              <td>
+                Enquanto a sincronização do espaço estiver ativa; arquivos órfãos não referenciados
+                por nenhum dispositivo são removidos após a janela do plano (7 a 30 dias)
+              </td>
+            </tr>
+            <tr>
+              <td>Códigos temporários de login (OTP)</td>
+              <td>Expiram em 10 minutos e são invalidados após uso único</td>
+            </tr>
+            <tr>
+              <td>Sessões de conta inativas</td>
+              <td>
+                Expiram automaticamente após 30 dias sem uso (ou imediatamente ao desconectar)
+              </td>
+            </tr>
+            <tr>
+              <td>Contadores de limite de taxa (hash de IP)</td>
+              <td>Até 24 horas</td>
+            </tr>
+            <tr>
+              <td>Exclusão de conta pelo titular</td>
+              <td>
+                Conta, sessões, cofres e registros de sincronização são excluídos imediatamente;
+                objetos cifrados residuais no armazenamento são purgados em até 24 horas
+              </td>
+            </tr>
+            <tr>
+              <td>Registros fiscais e de cobrança</td>
+              <td>
+                Mantidos pelo provedor de pagamento e registros contábeis pelo prazo legal (em
+                regra, 5 anos, conforme legislação tributária brasileira)
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="direitos">8. Seus direitos como titular (Art. 18 da LGPD)</h2>
+      <p>
+        A LGPD garante a você os seguintes direitos em relação aos seus dados pessoais, que podem
+        ser exercidos diretamente pelo aplicativo ou pelo canal do Encarregado (DPO):
+      </p>
+      <ul>
+        <li>
+          <strong>Confirmação e acesso (art. 18, I e II):</strong> seu conteúdo já está acessível
+          nativamente no seu dispositivo; dados cadastrais da conta podem ser exportados em JSON em
+          <em>Configurações › Conta</em>.
+        </li>
+        <li>
+          <strong>Correção (art. 18, III):</strong> você edita livremente suas notas e arquivos no
+          próprio app ou solicita atualização cadastral ao DPO.
+        </li>
+        <li>
+          <strong>Anonimização, bloqueio ou eliminação (art. 18, IV e VI):</strong> você pode
+          excluir itens na Lixeira, limpar dados locais ou excluir definitivamente a conta em
+          <em>Configurações › Conta</em>. A destruição das chaves criptográficas
+          (<em>crypto-shredding</em>) torna qualquer cópia cifrada permanentemente ilegível.
+        </li>
+        <li>
+          <strong>Portabilidade (art. 18, V):</strong> exporte seu espaço a qualquer momento em
+          <em>Configurações › Dados</em> (Backup) ou pelo menu Exportar em formatos abertos
+          (Markdown, TXT, JSON, CSV, PDF, DOCX, PNG, SVG e ZIP).
+        </li>
+        <li>
+          <strong
+            >Informação sobre compartilhamento e revogação de consentimento (art. 18, VII a
+            IX):</strong
+          >
+          detalhados nesta Política; você pode pausar a sincronização ou desativar recursos
+          opcionais (como busca semântica local ou player do YouTube) a qualquer momento sem perder
+          o acesso ao modo local gratuito.
+        </li>
+        <li>
+          <strong>Revisão de decisões automatizadas (art. 20):</strong> o Omnory não toma decisões
+          unicamente automatizadas que produzam efeitos jurídicos ou afetem interesses dos
+          titulares.
+        </li>
+      </ul>
+      <div class="callout">
+        <strong>Como solicitar:</strong> para requisições que não estejam disponíveis em
+        autoatendimento no aplicativo, escreva para
+        <strong
+          ><!--email_off--><a href="mailto:privacy@byware.com.br">privacy@byware.com.br</a
+          ><!--/email_off--></strong
+        >. Responderemos de forma clara em até <strong>15 dias</strong> (art. 19, II, da LGPD). Você
+        também tem o direito de peticionar à
+        <strong>Autoridade Nacional de Proteção de Dados (ANPD)</strong>
+        caso entenda que seus direitos não foram atendidos.
+      </div>
+
+      <h2 id="seguranca">9. Segurança da informação e comunicação de incidentes (Arts. 46 e 48)</h2>
+      <p>
+        Adotamos medidas técnicas e administrativas alinhadas às melhores práticas de segurança:
+      </p>
+      <ul>
+        <li>
+          Criptografia autenticada <code>XChaCha20-Poly1305</code> no dispositivo para proteção de
+          cofre e sincronização; chaves distintas por dispositivo e derivação resistente a força
+          bruta.
+        </li>
+        <li>
+          Tokens de sessão e códigos de recuperação armazenados exclusivamente sob hash seguro;
+          verificação em duas etapas (MFA/TOTP) opcional.
+        </li>
+        <li>
+          Política de Segurança de Conteúdo (CSP) restritiva com <code>Trusted Types</code>,
+          sanitização de conteúdo colado/importado, transporte obrigatório por HTTPS/TLS e ausência
+          de logs com conteúdo de usuário.
+        </li>
+      </ul>
+      <p>
+        <strong>Transparência sobre limites:</strong> nenhum sistema conectado à internet é
+        absolutamente imune a falhas. Além disso, a segurança do modo local depende da proteção do
+        seu dispositivo e da guarda da sua senha/chave de recuperação. Caso ocorra incidente de
+        segurança que possa acarretar risco ou dano relevante aos titulares, comunicaremos à ANPD e
+        aos usuários afetados nos prazos e termos do <strong>art. 48 da LGPD</strong> e da Resolução
+        CD/ANPD nº 15/2024.
+      </p>
+
+      <h2 id="menores">10. Dados de crianças e adolescentes (Art. 14 da LGPD)</h2>
+      <p>
+        A criação de conta e a contratação de planos pagos do Omnory destinam-se a pessoas maiores
+        de 18 anos ou legalmente emancipadas. Caso menores de idade utilizem a ferramenta sob
+        supervisão de pais ou responsáveis legais, o consentimento específico deve ser fornecido por
+        pelo menos um dos pais ou responsável legal. Caso identifiquemos conta criada por menor sem
+        autorização, providenciaremos o encerramento e a eliminação dos dados cadastrais.
+      </p>
+
+      <h2 id="alteracoes">11. Alterações desta Política</h2>
+      <p>
+        Podemos atualizar esta Política periodicamente para refletir melhorias no produto ou
+        alterações legais/regulatórias. Alterações relevantes serão comunicadas no aplicativo e,
+        para usuários com conta, por e-mail com antecedência razoável (em regra, mínimo de 15 dias),
+        mantendo sempre visível a data e o número da versão no topo desta página.
+      </p>
+
+      <footer class="legal-footer">
+        <span>Omnory · Política de Privacidade (v1.0)</span>
+        <span>
+          <a href="termos.html">Ler Termos de Uso</a> ·
+          <a href="privacy.html" lang="en-US">Read in English</a>
+        </span>
+      </footer>
+    </main>
+  </body>
+</html>

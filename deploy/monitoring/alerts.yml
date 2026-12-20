@@ -1,0 +1,27 @@
+groups:
+  - name: omnory
+    rules:
+      - alert: OmnoryApiDown
+        expr: up{job="omnory-api"} == 0
+        for: 2m
+        labels: { severity: critical }
+        annotations: { summary: 'Omnory API sem resposta há 2 minutos' }
+      - alert: OmnoryServerErrors
+        expr: sum(rate(omnory_http_requests_total{status=~"5.."}[5m])) / sum(rate(omnory_http_requests_total[5m])) > 0.02
+        for: 10m
+        labels: { severity: warning }
+        annotations: { summary: 'Mais de 2% das requisições com erro 5xx' }
+      - alert: OmnoryMaintenanceFailing
+        expr: increase(omnory_maintenance_failures_total[1h]) > 0 or increase(omnory_maintenance_object_delete_failures_total[1h]) > 10
+        labels: { severity: warning }
+        annotations: { summary: 'Limpeza periódica falhando (objetos órfãos podem acumular)' }
+      - alert: OmnoryMaintenanceStalled
+        expr: increase(omnory_maintenance_runs_total[30m]) == 0
+        for: 30m
+        labels: { severity: warning }
+        annotations: { summary: 'Nenhuma rodada de manutenção em 30 minutos' }
+      - alert: OmnoryRateLimitSpike
+        expr: sum(rate(omnory_http_requests_total{status="429"}[5m])) > 5
+        for: 10m
+        labels: { severity: info }
+        annotations: { summary: 'Muitas requisições limitadas; possível abuso' }

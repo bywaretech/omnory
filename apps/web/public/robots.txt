@@ -1,0 +1,3 @@
+# Private app: allow robots to read the noindex directives on its empty shell.
+User-agent: *
+Allow: /

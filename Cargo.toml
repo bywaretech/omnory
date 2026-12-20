@@ -1,0 +1,23 @@
+[workspace]
+resolver = "2"
+members = ["crates/file-jobs", "apps/desktop/src-tauri"]
+
+[workspace.package]
+edition = "2021"
+rust-version = "1.80"
+license = "AGPL-3.0-only"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "warn"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

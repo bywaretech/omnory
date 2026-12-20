@@ -1,0 +1,58 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug, triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please search existing issues first.
+        **Security problems must not be reported here** — see SECURITY.md.
+        Never paste personal data, notes content, passwords or recovery keys.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open …
+        2. Click …
+        3. See …
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      multiple: true
+      options:
+        [
+          Web (Chrome/Edge),
+          Web (Firefox),
+          Web (Safari),
+          Desktop macOS,
+          Desktop Windows,
+          Desktop Linux,
+        ]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Omnory version or commit
+      placeholder: 0.1.0 / abc1234
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      options: [Local only (no account), Hosted sync, Self-hosted server]
+  - type: textarea
+    id: logs
+    attributes:
+      label: Screenshots or logs
+      description: Remove anything private before attaching.

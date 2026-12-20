@@ -1,0 +1,17 @@
+{
+  "name": "@omnory/storage",
+  "version": "0.1.0",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@omnory/application": "workspace:*",
+    "@omnory/crypto": "workspace:*",
+    "@omnory/domain": "workspace:*",
+    "idb": "^8.0.3"
+  }
+}

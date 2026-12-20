@@ -1,0 +1,27 @@
+node_modules
+dist
+target
+coverage
+playwright-report
+test-results
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+apps/desktop/src-tauri/gen
+apps/web/public/ocr
+apps/web/public/semantic
+
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+deploy/s3.json
+.omnory-blobs
+
+deploy/geoip/*.mmdb
+dist-ssr
+**/.impeccable/hook.cache.json
+
+# Marketing site lives in the private repository
+apps/landing

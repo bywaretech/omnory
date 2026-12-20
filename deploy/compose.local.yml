@@ -1,0 +1,27 @@
+# Teste local do stack completo: https://localhost (certificado interno do Caddy).
+# Anexos ficam em disco (volume blobs-local) e sobrevivem a reinícios da API.
+# Uso: docker compose -f deploy/compose.yml -f deploy/compose.local.yml up -d --build
+# A porta 8787 (somente loopback) permite usar `pnpm dev` (http://localhost:5173) com esta API.
+# Nunca use em um servidor público: habilita rotas de desenvolvimento e e-mail em memória.
+services:
+  api:
+    ports: ['127.0.0.1:8787:8787']
+    user: '0:0'
+    volumes: ['blobs-local:/data/blobs']
+    environment:
+      NODE_ENV: development
+      OMNORY_PUBLIC_URL: https://localhost
+      OMNORY_ALLOWED_ORIGINS: http://localhost:5173
+      OMNORY_DEV_ROUTES: '1'
+      OMNORY_MAIL: memory
+      OMNORY_BILLING: fake
+      OMNORY_BLOB_STORE: fs
+      OMNORY_BLOB_DIR: /data/blobs
+      OMNORY_WEBAUTHN_RP_ID: localhost
+      OMNORY_WEBAUTHN_ORIGINS: https://localhost,http://localhost:5173
+  web:
+    environment:
+      OMNORY_DOMAIN: localhost
+
+volumes:
+  blobs-local:

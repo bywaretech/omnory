@@ -280,6 +280,7 @@ test.describe('core journey', () => {
     await expect(page.locator('.search-hit').first()).toContainText('Plano trimestral');
     await page.keyboard.press('ControlOrMeta+Enter');
     await expect(page.locator('.focus-editor[open] .ProseMirror')).toBeVisible();
+    await expect(page.locator('.focus-editor[open] .ProseMirror')).toBeFocused();
     await page.keyboard.press('End');
     await page.keyboard.type(' revisado');
     await page.keyboard.press('Escape');

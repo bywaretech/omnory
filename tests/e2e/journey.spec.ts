@@ -125,7 +125,7 @@ test.describe('core journey', () => {
     await page.keyboard.type('Primeira linha com acentuação');
     await page.keyboard.press('Shift+Home');
     for (let i = 0; i < 'Primeira '.length; i++) await page.keyboard.press('Shift+ArrowRight');
-    await page.keyboard.press('ControlOrMeta+Shift+e');
+    await page.keyboard.press('ControlOrMeta+Shift+E');
     await expect(page.getByText('Trecho de texto selecionado')).toBeVisible();
     await page.locator('input[name=format][value=txt]').check({ force: true });
     const [download] = await Promise.all([
@@ -280,6 +280,7 @@ test.describe('core journey', () => {
     await expect(page.locator('.search-hit').first()).toContainText('Plano trimestral');
     await page.keyboard.press('ControlOrMeta+Enter');
     await expect(page.locator('.focus-editor[open] .ProseMirror')).toBeVisible();
+    await expect(page.locator('.focus-editor[open] .ProseMirror')).toBeFocused();
     await page.keyboard.press('End');
     await page.keyboard.type(' revisado');
     await page.keyboard.press('Escape');

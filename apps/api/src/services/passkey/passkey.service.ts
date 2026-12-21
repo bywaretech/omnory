@@ -1,6 +1,6 @@
 import {
   type AuthenticationResponseJSON,
-  type AuthenticatorTransportFuture,
+  type AuthenticatorTransport,
   generateAuthenticationOptions,
   generateRegistrationOptions,
   type RegistrationResponseJSON,
@@ -44,8 +44,8 @@ export function webauthnConfig(
   };
 }
 
-const transportsOf = (values: readonly string[] | undefined): AuthenticatorTransportFuture[] =>
-  (values ?? []).filter((t) => TRANSPORTS.has(t)) as AuthenticatorTransportFuture[];
+const transportsOf = (values: readonly string[] | undefined): AuthenticatorTransport[] =>
+  (values ?? []).filter((t) => TRANSPORTS.has(t)) as AuthenticatorTransport[];
 
 const nameOf = (value: unknown) =>
   typeof value === 'string' && value.trim() ? value.trim().slice(0, 60) : 'Passkey';

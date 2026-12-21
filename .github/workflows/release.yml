@@ -73,7 +73,7 @@ jobs:
           releaseName: Omnory ${{ github.ref_name }}
           releaseDraft: true
           prerelease: true
-          includeUpdaterJson: true
+          uploadUpdaterJson: true
 
   images:
     runs-on: ubuntu-latest

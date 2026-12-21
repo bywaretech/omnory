@@ -27,7 +27,7 @@ tauri-plugin-updater = { version = "2", default-features = false, features = ["r
 tauri-plugin-notification = "2"
 url = "2"
 percent-encoding = "2"
-rusqlite = { version = "0.43", features = ["bundled", "backup"] }
+rusqlite = { version = "0.44", features = ["bundled", "backup"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 base64 = "0.22"

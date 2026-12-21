@@ -14,7 +14,7 @@
     "@omnory/workspace": "workspace:*",
     "fflate": "^0.8.4",
     "pdf-lib": "^1.17.1",
-    "sax": "^1.8.1",
+    "sax": "1.6.1",
     "yaml": "^2.9.1",
     "zod": "^4.1.0"
   },

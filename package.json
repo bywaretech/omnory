@@ -46,7 +46,7 @@
     "@omnory/transform": "workspace:*",
     "@omnory/workspace": "workspace:*",
     "@playwright/test": "^1.66.0",
-    "@types/node": "^24.0.0",
+    "@types/node": "^25.9.13",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.2.0",
     "eslint": "^10.17.0",

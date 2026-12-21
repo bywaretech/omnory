@@ -51,7 +51,7 @@ jobs:
           $cert = Import-PfxCertificate -FilePath $pfx -CertStoreLocation Cert:\CurrentUser\My -Password $password
           Remove-Item $pfx -Force
           "WINDOWS_CERTIFICATE_THUMBPRINT=$($cert.Thumbprint)" | Out-File -FilePath $env:GITHUB_ENV -Append
-      - uses: tauri-apps/tauri-action@v0
+      - uses: tauri-apps/tauri-action@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VITE_OMNORY_API_URL: ${{ vars.OMNORY_API_URL }}
@@ -73,7 +73,7 @@ jobs:
           releaseName: Omnory ${{ github.ref_name }}
           releaseDraft: true
           prerelease: true
-          includeUpdaterJson: true
+          uploadUpdaterJson: true
 
   images:
     runs-on: ubuntu-latest

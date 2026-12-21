@@ -147,7 +147,8 @@ test('Code Studio has persistent files and exports a project ZIP', async ({ page
     page.waitForEvent('download'),
     page.locator('.ma-toolbar').getByRole('button', { name: 'Exportar', exact: true }).click(),
   ]);
-  expect(download.suggestedFilename()).toBe('Code Studio.zip');
+  // WebKit on Linux replaces spaces in the suggested name with underscores.
+  expect(download.suggestedFilename()).toMatch(/^Code[ _]Studio\.zip$/);
 });
 
 test('visual text automation previews a pipeline and creates a derived object', async ({

@@ -42,6 +42,22 @@ Un lienzo infinito local-first para notas, archivos, código e imágenes. Funcio
 | Lector de PDF, reproductor de audio y video, árboles JSON/XML/YAML      | Búsqueda por significado y visual con modelos en el propio equipo       | Redimensionar, recortar y convertir imágenes                  |
 | Varios espacios de trabajo, plantillas, organizador, mini-apps          | Búsquedas guardadas como colecciones vivas; lista, galería y cronología | Copias `.omnory` con sumas de verificación y cifrado opcional |
 
+## Descargar
+
+Instaladores de escritorio de la última versión (funciona sin conexión, sin cuenta):
+
+<p align="center">
+  <a href="https://github.com/bywaretech/omnory/releases/latest/download/Omnory-macOS.dmg"><img alt="macOS" src="https://img.shields.io/badge/macOS-000000?style=for-the-badge&logo=apple&logoColor=white" /></a>
+  <a href="https://github.com/bywaretech/omnory/releases/latest/download/Omnory-Windows-setup.exe"><img alt="Windows" src="https://img.shields.io/badge/Windows-0078D4?style=for-the-badge&logo=windows11&logoColor=white" /></a>
+  <a href="https://github.com/bywaretech/omnory/releases/latest/download/Omnory-Linux.AppImage"><img alt="Linux AppImage" src="https://img.shields.io/badge/Linux%20AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black" /></a>
+</p>
+
+<p align="center">
+  <sub>Linux: <a href="https://github.com/bywaretech/omnory/releases/latest/download/Omnory-Linux.deb">.deb</a> · <a href="https://github.com/bywaretech/omnory/releases/latest/download/Omnory-Linux.rpm">.rpm</a></sub>
+</p>
+
+Todas las versiones: [Releases](https://github.com/bywaretech/omnory/releases).
+
 ## Primeros pasos
 
 Requisitos: Node.js 22.12+ y pnpm (la versión está fijada en `package.json`; `corepack enable` la usa). Para la app de escritorio también necesitas Rust y los [requisitos de Tauri](https://v2.tauri.app/start/prerequisites/). Docker solo hace falta para el servidor de sincronización y sus pruebas.

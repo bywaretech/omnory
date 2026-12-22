@@ -18,6 +18,7 @@ import { forgetKeychain } from '../../app/vault';
 import { appControls } from '../../app/controls';
 import { VisualSettings } from '../visual/VisualSettings';
 import { IntegritySettings } from './IntegritySettings';
+import { AutoBackupSettings } from './AutoBackupSettings';
 import { LocalCopySettings } from './LocalCopySettings';
 import { SyncPanel } from '../sync/SyncPanel';
 import { useDoc, useServices, useVaultSettings } from '../../app/services';
@@ -336,6 +337,7 @@ function Data() {
           </Button>
         </div>
       </div>
+      <AutoBackupSettings />
       <IntegritySettings />
       <Row label={t('ocr.setting')} hint={t('ocr.settingHint')}>
         <Switch

@@ -46,11 +46,15 @@ Un lienzo infinito local-first para notas, archivos, código e imágenes. Funcio
 
 Instaladores de escritorio de la última versión (funciona sin conexión, sin cuenta):
 
-| Plataforma                    | Descarga                                                                                                                                                                                                                                                                          |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| macOS (Apple silicon + Intel) | [Omnory-macOS.dmg](https://github.com/bywaretech/omnory/releases/latest/download/Omnory-macOS.dmg)                                                                                                                                                                                |
-| Windows                       | [Omnory-Windows-setup.exe](https://github.com/bywaretech/omnory/releases/latest/download/Omnory-Windows-setup.exe)                                                                                                                                                                |
-| Linux                         | [AppImage](https://github.com/bywaretech/omnory/releases/latest/download/Omnory-Linux.AppImage) · [.deb](https://github.com/bywaretech/omnory/releases/latest/download/Omnory-Linux.deb) · [.rpm](https://github.com/bywaretech/omnory/releases/latest/download/Omnory-Linux.rpm) |
+<p align="center">
+  <a href="https://github.com/bywaretech/omnory/releases/latest/download/Omnory-macOS.dmg"><img alt="macOS" src="https://img.shields.io/badge/macOS-000000?style=for-the-badge&logo=apple&logoColor=white" /></a>
+  <a href="https://github.com/bywaretech/omnory/releases/latest/download/Omnory-Windows-setup.exe"><img alt="Windows" src="https://img.shields.io/badge/Windows-0078D4?style=for-the-badge&logo=windows11&logoColor=white" /></a>
+  <a href="https://github.com/bywaretech/omnory/releases/latest/download/Omnory-Linux.AppImage"><img alt="Linux AppImage" src="https://img.shields.io/badge/Linux%20AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black" /></a>
+</p>
+
+<p align="center">
+  <sub>Linux: <a href="https://github.com/bywaretech/omnory/releases/latest/download/Omnory-Linux.deb">.deb</a> · <a href="https://github.com/bywaretech/omnory/releases/latest/download/Omnory-Linux.rpm">.rpm</a></sub>
+</p>
 
 Todas las versiones: [Releases](https://github.com/bywaretech/omnory/releases).
 

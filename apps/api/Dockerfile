@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.7
 FROM node:24-alpine AS build
 WORKDIR /repo
-RUN npm install -g pnpm@12.6.0
+RUN npm install -g pnpm@12.30.1
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json tsconfig.base.json ./
 COPY apps/api/package.json apps/api/
 RUN pnpm install --frozen-lockfile --filter @omnory/api --ignore-scripts

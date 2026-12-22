@@ -42,6 +42,18 @@ Um quadro infinito local-first para notas, arquivos, código e imagens. Funciona
 | Leitor de PDF, player de áudio e vídeo, árvores JSON/XML/YAML        | Busca por significado e visual com modelos no próprio aparelho     | Redimensionar, recortar e converter imagens      |
 | Vários espaços de trabalho, modelos, Organizador, mini-apps          | Buscas salvas como coleções vivas; lista, galeria e linha do tempo | Backups `.omnory` com checksums e cifra opcional |
 
+## Baixar
+
+Instaladores desktop da versão mais recente (funciona offline, sem conta):
+
+| Plataforma                    | Download                                                                                                                                                                                                                                                                          |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| macOS (Apple silicon + Intel) | [Omnory-macOS.dmg](https://github.com/bywaretech/omnory/releases/latest/download/Omnory-macOS.dmg)                                                                                                                                                                                |
+| Windows                       | [Omnory-Windows-setup.exe](https://github.com/bywaretech/omnory/releases/latest/download/Omnory-Windows-setup.exe)                                                                                                                                                                |
+| Linux                         | [AppImage](https://github.com/bywaretech/omnory/releases/latest/download/Omnory-Linux.AppImage) · [.deb](https://github.com/bywaretech/omnory/releases/latest/download/Omnory-Linux.deb) · [.rpm](https://github.com/bywaretech/omnory/releases/latest/download/Omnory-Linux.rpm) |
+
+Todas as versões: [Releases](https://github.com/bywaretech/omnory/releases).
+
 ## Começando
 
 Requisitos: Node.js 22.12+ e pnpm (a versão está fixada no `package.json`; `corepack enable` usa a certa). Para o desktop, também Rust e os [pré-requisitos do Tauri](https://v2.tauri.app/start/prerequisites/). Docker só é necessário para o servidor de sync e os testes dele.

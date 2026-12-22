@@ -75,6 +75,39 @@ jobs:
           prerelease: true
           uploadUpdaterJson: true
 
+  stable-names:
+    # Adds copies of the installers with fixed file names so that
+    # releases/latest/download/<name> links in the README never change.
+    needs: desktop
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Upload fixed-name copies
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          release=$(gh api "repos/$REPO/releases" --paginate \
+            --jq ".[] | select(.tag_name == \"$TAG\")" | jq -s '.[0]')
+          id=$(echo "$release" | jq -r .id)
+          map() { # <regex on versioned asset name> <fixed name>
+            local aid
+            aid=$(echo "$release" | jq -r --arg re "$1" '[.assets[] | select(.name | test($re))][0].id // empty')
+            if [ -z "$aid" ]; then echo "::warning::no asset matches $1"; return; fi
+            gh api -H 'Accept: application/octet-stream' "repos/$REPO/releases/assets/$aid" > "$2"
+            gh api --method POST -H 'Content-Type: application/octet-stream' \
+              "https://uploads.github.com/repos/$REPO/releases/$id/assets?name=$2" \
+              --input "$2" > /dev/null
+            echo "uploaded $2"
+          }
+          map '_universal\.dmg$' Omnory-macOS.dmg
+          map '-setup\.exe$' Omnory-Windows-setup.exe
+          map '\.AppImage$' Omnory-Linux.AppImage
+          map '\.deb$' Omnory-Linux.deb
+          map '\.rpm$' Omnory-Linux.rpm
+
   images:
     runs-on: ubuntu-latest
     timeout-minutes: 30

@@ -72,7 +72,8 @@ jobs:
           tagName: ${{ github.ref_name }}
           releaseName: Omnory ${{ github.ref_name }}
           releaseDraft: true
-          prerelease: true
+          # Tags like v0.1.0-rc1 stay prereleases; plain vX.Y.Z is a stable release.
+          prerelease: ${{ contains(github.ref_name, '-') }}
           uploadUpdaterJson: true
 
   stable-names:

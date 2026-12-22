@@ -45,7 +45,7 @@
     "@omnory/test-fixtures": "workspace:*",
     "@omnory/transform": "workspace:*",
     "@omnory/workspace": "workspace:*",
-    "@playwright/test": "^1.66.0",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^24.0.0",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.2.0",

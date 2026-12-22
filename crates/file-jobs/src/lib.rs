@@ -112,6 +112,44 @@ pub fn write_atomic(target: &Path, bytes: &[u8]) -> Result<(), FileJobError> {
     result
 }
 
+/// File names the scheduled backup is allowed to create and later prune:
+/// `omnory-auto-YYYY-MM-DD-HHMM.omnory`. Anything else in the folder is never touched.
+pub fn is_auto_backup_name(name: &str) -> bool {
+    let Some(stamp) = name
+        .strip_prefix("omnory-auto-")
+        .and_then(|rest| rest.strip_suffix(".omnory"))
+    else {
+        return false;
+    };
+    let bytes = stamp.as_bytes();
+    bytes.len() == 15
+        && bytes.iter().enumerate().all(|(i, b)| match i {
+            4 | 7 | 10 => *b == b'-',
+            _ => b.is_ascii_digit(),
+        })
+}
+
+/// Deletes the oldest scheduled backups in `dir`, keeping the newest `keep` (at least one).
+/// Returns how many files were removed. Only files accepted by [`is_auto_backup_name`] are
+/// considered, and symlinks are never followed.
+pub fn prune_auto_backups(dir: &Path, keep: usize) -> Result<usize, FileJobError> {
+    let keep = keep.max(1);
+    let mut names: Vec<String> = fs::read_dir(dir)?
+        .filter_map(Result::ok)
+        .filter(|entry| entry.file_type().map(|t| t.is_file()).unwrap_or(false))
+        .filter_map(|entry| entry.file_name().into_string().ok())
+        .filter(|name| is_auto_backup_name(name))
+        .collect();
+    names.sort_unstable_by(|a, b| b.cmp(a));
+    let mut removed = 0;
+    for name in names.into_iter().skip(keep) {
+        if fs::remove_file(dir.join(name)).is_ok() {
+            removed += 1;
+        }
+    }
+    Ok(removed)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -163,6 +201,52 @@ mod tests {
             Err(FileJobError::InvalidTarget)
         ));
         assert_eq!(fs::read_to_string(&real)?, "original");
+        Ok(())
+    }
+
+    #[test]
+    fn recognises_only_scheduled_backup_names() {
+        assert!(is_auto_backup_name("omnory-auto-2026-03-09-0700.omnory"));
+        assert!(!is_auto_backup_name("omnory-backup-2026-03-09.omnory"));
+        assert!(!is_auto_backup_name(
+            "omnory-auto-2026-03-09-0700.omnory.bak"
+        ));
+        assert!(!is_auto_backup_name("omnory-auto-../../x-0700.omnory"));
+        assert!(!is_auto_backup_name("omnory-auto-2026-03-09-07000.omnory"));
+    }
+
+    #[test]
+    fn prunes_oldest_scheduled_backups_only() -> Result<(), Box<dyn std::error::Error>> {
+        let dir = tempfile::tempdir()?;
+        for day in 1..=5 {
+            fs::write(
+                dir.path()
+                    .join(format!("omnory-auto-2026-03-0{day}-0700.omnory")),
+                "x",
+            )?;
+        }
+        fs::write(dir.path().join("omnory-backup-manual.omnory"), "keep me")?;
+        fs::write(dir.path().join("notes.txt"), "keep me")?;
+        assert_eq!(prune_auto_backups(dir.path(), 2)?, 3);
+        let mut left: Vec<String> = fs::read_dir(dir.path())?
+            .filter_map(Result::ok)
+            .filter_map(|e| e.file_name().into_string().ok())
+            .collect();
+        left.sort();
+        assert_eq!(
+            left,
+            [
+                "notes.txt",
+                "omnory-auto-2026-03-04-0700.omnory",
+                "omnory-auto-2026-03-05-0700.omnory",
+                "omnory-backup-manual.omnory"
+            ]
+        );
+        assert_eq!(
+            prune_auto_backups(dir.path(), 0)?,
+            1,
+            "always keeps at least one"
+        );
         Ok(())
     }
 }

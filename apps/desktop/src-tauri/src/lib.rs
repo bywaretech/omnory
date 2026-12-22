@@ -1,5 +1,6 @@
 use tauri::Manager;
 
+mod backup;
 mod capture;
 mod ipc;
 mod media;
@@ -26,6 +27,10 @@ pub fn run() {
             storage::storage_read,
             storage::storage_commit,
             ipc::save_file,
+            backup::backup_folder_get,
+            backup::backup_folder_choose,
+            backup::backup_folder_clear,
+            backup::backup_write,
             ipc::open_external,
             capture::set_capture_shortcut,
             notify::notify,

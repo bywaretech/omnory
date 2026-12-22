@@ -21,6 +21,7 @@ import type { Platform } from '@omnory/platform';
 import type { PersistentVaultRepository } from '@omnory/storage';
 import { createContext, useContext, useSyncExternalStore } from 'react';
 import type { SpaceManager } from './spaces';
+import { AutoBackup } from '../features/settings/auto-backup';
 import { LocalCopy } from '../features/settings/local-copy';
 import { AssetService } from '../features/assets/assets';
 import { SearchClient } from '../features/search/client';
@@ -66,6 +67,7 @@ export class AppServices {
   quarantined = 0;
   ocr: OcrService | null = null;
   readonly localCopy = new LocalCopy(this);
+  readonly autoBackup = new AutoBackup(this);
   readonly account = new AccountManager(this);
   readonly sync = new SyncController(this);
   cloudReady: Promise<void> = Promise.resolve();
@@ -134,6 +136,7 @@ export class AppServices {
         .then(() => this.sync.restore())
         .catch(() => undefined);
     await this.localCopy.start();
+    await this.autoBackup.start();
     const expired = expiredTrash(
       this.store.getState(),
       Date.now(),
@@ -245,6 +248,7 @@ export class AppServices {
     this.disposeCamera?.();
     this.disposeView?.();
     await this.localCopy.stop();
+    await this.autoBackup.stop();
     await this.ocr?.destroy();
     this.sync.stop();
     this.account.dispose();

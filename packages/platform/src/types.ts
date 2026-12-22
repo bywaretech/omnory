@@ -32,6 +32,14 @@ export interface VaultKeychain {
   forget(workspace: string): Promise<void>;
 }
 
+/** Folder for scheduled backups. The path stays on the native side; the UI only sees a label. */
+export interface BackupFolder {
+  get(): Promise<string | null>;
+  choose(): Promise<string | null>;
+  clear(): Promise<void>;
+  write(name: string, data: Uint8Array, keep: number): Promise<void>;
+}
+
 export interface Platform {
   readonly capabilities: PlatformCapabilities;
   setUiLocale?(locale: 'pt-BR' | 'en-US'): Promise<void>;
@@ -45,4 +53,5 @@ export interface Platform {
   notify(title: string, body: string): Promise<boolean>;
   notificationsAllowed(request: boolean): Promise<boolean>;
   vaultKeys?: VaultKeychain;
+  backupFolder?: BackupFolder;
 }

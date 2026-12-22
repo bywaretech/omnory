@@ -5,6 +5,10 @@
   "windows": ["main"],
   "permissions": [
     "allow-save-file",
+    "allow-backup-folder-get",
+    "allow-backup-folder-choose",
+    "allow-backup-folder-clear",
+    "allow-backup-write",
     "allow-open-external",
     "allow-set-capture-shortcut",
     "allow-notify",

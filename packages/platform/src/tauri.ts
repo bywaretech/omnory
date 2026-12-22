@@ -51,6 +51,16 @@ export function createTauriPlatform(): Platform {
       },
       forget: (workspace) => invoke('vault_key_forget', { workspace }),
     },
+    backupFolder: {
+      get: () => invoke<string | null>('backup_folder_get'),
+      choose: () => invoke<string | null>('backup_folder_choose'),
+      clear: () => invoke('backup_folder_clear'),
+      write: async (name, data, keep) => {
+        await invoke('backup_write', data, {
+          headers: { 'x-omnory-name': encodeURIComponent(name), 'x-omnory-keep': String(keep) },
+        });
+      },
+    },
     setCaptureShortcut: async (accelerator) => {
       try {
         await invoke('set_capture_shortcut', { accelerator });

@@ -1,6 +1,6 @@
 [package]
 name = "omnory-desktop"
-version = "0.1.0"
+version = "0.1.1"
 description = "Omnory desktop shell"
 edition.workspace = true
 rust-version.workspace = true
@@ -9,6 +9,11 @@ publish.workspace = true
 
 [lints]
 workspace = true
+
+[[bin]]
+# O nome do executável é o que o macOS mostra em Acessibilidade, no Monitor de Atividade e no Dock.
+name = "Omnory"
+path = "src/main.rs"
 
 [lib]
 name = "omnory_desktop_lib"

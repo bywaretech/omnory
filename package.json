@@ -22,7 +22,7 @@
     "test:e2e": "playwright test",
     "check": "pnpm typecheck && pnpm lint && pnpm test && pnpm build && pnpm api:build",
     "rust:check": "cargo clippy --workspace --all-targets -- -D warnings && cargo test --workspace",
-    "desktop:smoke": "pnpm --filter @omnory/desktop tauri build --debug --no-bundle && OMNORY_SMOKE=1 ./target/debug/omnory-desktop",
+    "desktop:smoke": "pnpm --filter @omnory/desktop tauri build --debug --no-bundle && OMNORY_SMOKE=1 ./target/debug/Omnory",
     "models:fetch": "node scripts/fetch-semantic-model.mjs",
     "api:dev": "pnpm --filter @omnory/api dev",
     "api:build": "pnpm --filter @omnory/api build",

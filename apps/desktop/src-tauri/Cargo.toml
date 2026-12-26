@@ -10,6 +10,11 @@ publish.workspace = true
 [lints]
 workspace = true
 
+[[bin]]
+# O nome do executável é o que o macOS mostra em Acessibilidade, no Monitor de Atividade e no Dock.
+name = "Omnory"
+path = "src/main.rs"
+
 [lib]
 name = "omnory_desktop_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]

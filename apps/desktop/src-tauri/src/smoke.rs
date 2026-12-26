@@ -1,4 +1,4 @@
-//! Native smoke test: `OMNORY_SMOKE=1 omnory-desktop` exits 0 once the bundled UI
+//! Native smoke test: `OMNORY_SMOKE=1 Omnory` exits 0 once the bundled UI
 //! has booted inside the system WebView, or 1 after a timeout.
 
 use std::time::{Duration, Instant};

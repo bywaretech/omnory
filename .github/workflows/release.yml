@@ -7,7 +7,6 @@ on:
 
 permissions:
   contents: write
-  packages: write
 
 jobs:
   desktop:
@@ -110,27 +109,6 @@ jobs:
           map '\.AppImage$' Omnory-Linux.AppImage
           map '\.deb$' Omnory-Linux.deb
           map '\.rpm$' Omnory-Linux.rpm
-
-  images:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v7
-      - uses: docker/login-action@v4
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build and push API and web images
-        run: |
-          owner=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
-          tag="${GITHUB_REF_NAME#v}"
-          docker build -f apps/api/Dockerfile -t ghcr.io/$owner/omnory-api:$tag .
-          docker build -f deploy/web.Dockerfile \
-            --build-arg VITE_OMNORY_API_URL="${{ vars.OMNORY_API_URL }}" \
-            -t ghcr.io/$owner/omnory-web:$tag .
-          docker push ghcr.io/$owner/omnory-api:$tag
-          docker push ghcr.io/$owner/omnory-web:$tag
 
   sbom:
     runs-on: ubuntu-latest

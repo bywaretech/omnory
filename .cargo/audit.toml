@@ -1,0 +1,8 @@
+[advisories]
+ignore = [
+  # zbus < 6.9: uma mensagem D-Bus com campo de cabeçalho desconhecido pode derrubar a conexão.
+  # Só afeta o Linux (ponte de notificações/opener do Tauri) e exige um peer malicioso no barramento
+  # de sessão do próprio usuário. O 4.4 e o 5.19 vêm de tauri-plugin-notification/opener, já na última
+  # versão. Remover esta linha quando o Tauri atualizar o zbus.
+  "RUSTSEC-2026-0724",
+]
